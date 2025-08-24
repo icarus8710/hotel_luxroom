@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reservar Habitación | LuxRoom Hotel Manager</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    header, footer {
+      background-color: #f4f4f4;
+      padding: 1em 2em;
+    }
+    .container {
+      padding: 2em;
+      max-width: 1000px;
+      margin: auto;
+    }
+    h1 {
+      margin-bottom: 0.5em;
+    }
+    form {
+      display: grid;
+      gap: 1em;
+    }
+    label {
+      font-weight: bold;
+    }
+    input, select, textarea, button {
+      padding: 0.7em;
+      width: 100%;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background-color: #5f4ddb;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #4a3ec5;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="index_usuario.html">Inicio</a> |
+      <a href="habitacion.html">Habitaciones</a> |
+      <a href="reserva.html"><strong>Reservar</strong></a> |
+      <a href="index_usuario.html">Contacto</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>Formulario de Reserva</h1>
+    <p>Llena los siguientes datos para completar tu reserva.</p>
+
+    <form action="#" method="POST">
+      <div>
+        <label for="nombre">Nombre completo</label>
+        <input type="text" id="nombre" name="nombre" required />
+      </div>
+
+      <div>
+        <label for="email">Correo electrónico</label>
+        <input type="email" id="email" name="email" required />
+      </div>
+
+      <div>
+        <label for="telefono">Teléfono</label>
+        <input type="tel" id="telefono" name="telefono" />
+      </div>
+
+      <div>
+        <label for="habitacion">Tipo de habitación</label>
+        <select id="habitacion" name="habitacion">
+          <option value="standard">Standard</option>
+          <option value="deluxe">Deluxe</option>
+          <option value="suite">Suite</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="fecha_entrada">Fecha de entrada</label>
+        <input type="date" id="fecha_entrada" name="fecha_entrada" required />
+      </div>
+
+      <div>
+        <label for="fecha_salida">Fecha de salida</label>
+        <input type="date" id="fecha_salida" name="fecha_salida" required />
+      </div>
+
+      <div>
+        <label for="comentarios">Comentarios adicionales</label>
+        <textarea id="comentarios" name="comentarios" rows="4"></textarea>
+      </div>
+
+      <button type="submit">Confirmar Reserva</button>
+    </form>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 LuxRoom Hotel Manager. Todos los derechos reservados.</p>
+  </footer>
+</body>
+</html>

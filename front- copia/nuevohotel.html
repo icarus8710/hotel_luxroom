@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Iniciar sesión / Registro</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(145deg, #e2d4ff, #ffffff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: #ffffff;
+      padding: 40px 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+      width: 360px;
+      position: relative;
+    }
+
+    .container h2 {
+      text-align: center;
+      color: #4c3489;
+      margin-bottom: 25px;
+      font-weight: bold;
+    }
+
+    input[type="text"], input[type="email"], input[type="password"] {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 15px;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    input:focus {
+      border-color: #7d5af7;
+      box-shadow: 0 0 5px #c5b3ff;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: #7d5af7;
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background-color: #6844d1;
+    }
+
+    .switch {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 14px;
+      color: #444;
+    }
+
+    .switch a {
+      color: #7d5af7;
+      text-decoration: none;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .inicio-btn {
+      position: absolute;
+      top: -45px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .inicio-btn a {
+      text-decoration: none;
+      color: white;
+      background-color: #7d5af7;
+      padding: 8px 20px;
+      border-radius: 20px;
+      font-size: 14px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      transition: background-color 0.3s ease;
+    }
+
+    .inicio-btn a:hover {
+      background-color: #6844d1;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Botón de Inicio -->
+    <div class="inicio-btn">
+      <a href="nuevaruta.html">← Volver al inicio</a>
+    </div>
+
+    <!-- Formulario de Iniciar Sesión -->
+    <div id="form-login">
+      <h2>Iniciar Sesión</h2>
+      <input type="text" placeholder="Usuario o correo">
+      <input type="password" placeholder="Contraseña">
+      <button>Ingresar</button>
+      <div class="switch">
+        ¿No tienes cuenta? <a onclick="mostrarRegistro()">Regístrate</a>
+      </div>
+    </div>
+
+    <!-- Formulario de Registro -->
+    <div id="form-registro" class="hidden">
+      <h2>Registrarse</h2>
+      <input type="text" placeholder="Nombre de usuario">
+      <input type="email" placeholder="Correo electrónico">
+      <input type="password" placeholder="Contraseña">
+      <button>Registrarse</button>
+      <div class="switch">
+        ¿Ya tienes cuenta? <a onclick="mostrarLogin()">Iniciar sesión</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function mostrarRegistro() {
+      document.getElementById('form-login').classList.add('hidden');
+      document.getElementById('form-registro').classList.remove('hidden');
+    }
+
+    function mostrarLogin() {
+      document.getElementById('form-registro').classList.add('hidden');
+      document.getElementById('form-login').classList.remove('hidden');
+    }
+  </script>
+
+</body>
+</html>
+

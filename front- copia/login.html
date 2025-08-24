@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Inicio de Sesión</title>
+  <style>
+    body { margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; background: linear-gradient(145deg, #e2d4ff, #ffffff); display: flex; justify-content: center; align-items: center; height: 100vh; }
+    .container { background: #ffffff; padding: 40px 30px; border-radius: 20px; box-shadow: 0 10px 20px rgba(0,0,0,0.15); width: 380px; position: relative; }
+    .tabs { display: flex; margin-bottom: 20px; }
+    .tab { flex: 1; padding: 10px; text-align: center; cursor: pointer; font-weight: bold; border-bottom: 3px solid transparent; transition: all 0.3s ease; }
+    .tab.active { border-color: #7d5af7; color: #7d5af7; }
+    h2 { text-align: center; color: #4c3489; margin-bottom: 20px; }
+    input[type="text"], input[type="password"] { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ccc; border-radius: 10px; font-size: 15px; outline: none; transition: all 0.3s ease; }
+    input:focus { border-color: #7d5af7; box-shadow: 0 0 5px #c5b3ff; }
+    button { width: 100%; padding: 12px; background-color: #7d5af7; border: none; border-radius: 10px; color: white; font-size: 16px; cursor: pointer; transition: background-color 0.3s ease; margin-top: 10px; }
+    button:hover { background-color: #6844d1; }
+    .switch { text-align: center; margin-top: 15px; font-size: 14px; color: #444; }
+    .switch a { color: #7d5af7; text-decoration: none; cursor: pointer; font-weight: bold; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="tabs">
+      <div id="tab-usuario" class="tab active" onclick="cambiarTab('usuario')">Usuario</div>
+      <div id="tab-admin" class="tab" onclick="cambiarTab('admin')">Administrador</div>
+    </div>
+
+    <div id="usuario-forms">
+      <div id="usuario-login">
+        <h2>Iniciar Sesión</h2>
+        <input type="text" id="loginUser" placeholder="Usuario o correo">
+        <input type="password" id="loginPass" placeholder="Contraseña">
+        
+        <button onclick="loginUsuario()">Ingresar</button>
+        <div class="switch">¿No tienes cuenta? <a onclick="mostrarRegistroUsuario()">Regístrate</a></div>
+      </div>
+
+      <div id="usuario-registro" class="hidden">
+        <h2>Registrarse</h2>
+        <input type="text" id="regUser" placeholder="Nombre de usuario">
+        <input type="password" id="regPass" placeholder="Contraseña">
+        <input type="text" id="name" placeholder="Nombre Completo">
+        <input type="text" id="phone" placeholder="Numero De Celular">
+        <button onclick="registrarUsuario()">Registrarse</button>
+        <div class="switch">¿Ya tienes cuenta? <a onclick="mostrarLoginUsuario()">Iniciar sesión</a></div>
+      </div>
+    </div>
+
+    <div id="admin-forms" class="hidden">
+      <div id="admin-login">
+        <h2>Login Administrador</h2>
+        <input type="text" id="loginAdmin" placeholder="Usuario administrador">
+        <input type="password" id="loginAdminPass" placeholder="Contraseña">        
+        <button onclick="loginAdmin()">Ingresar</button>
+        <div class="switch">¿No tienes cuenta? <a onclick="mostrarRegistroAdmin()">Regístrate</a></div>
+      </div>
+
+      <div id="admin-registro" class="hidden">
+        <h2>Registrar Administrador</h2>
+        <input type="text" id="regAdmin" placeholder="Nombre de administrador">
+        <input type="password" id="regAdminPass" placeholder="Contraseña">
+        <input type="text" id="nameA" placeholder="Nombre Completo">
+        <input type="text" id="phoneA" placeholder="Numero De Celular">
+        <button onclick="registrarAdmin()">Registrarse</button>
+        <div class="switch">¿Ya tienes cuenta? <a onclick="mostrarLoginAdmin()">Iniciar sesión</a></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function cambiarTab(tab) {
+      document.getElementById('tab-usuario').classList.remove('active');
+      document.getElementById('tab-admin').classList.remove('active');
+      document.getElementById('usuario-forms').classList.add('hidden');
+      document.getElementById('admin-forms').classList.add('hidden');
+
+      if (tab === 'usuario') {
+        document.getElementById('tab-usuario').classList.add('active');
+        document.getElementById('usuario-forms').classList.remove('hidden');
+      } else {
+        document.getElementById('tab-admin').classList.add('active');
+        document.getElementById('admin-forms').classList.remove('hidden');
+      }
+    }
+
+    function mostrarRegistroUsuario() {
+      document.getElementById('usuario-login').classList.add('hidden');
+      document.getElementById('usuario-registro').classList.remove('hidden');
+    }
+
+    function mostrarLoginUsuario() {
+      document.getElementById('usuario-registro').classList.add('hidden');
+      document.getElementById('usuario-login').classList.remove('hidden');
+    }
+
+    function mostrarRegistroAdmin() {
+      document.getElementById('admin-login').classList.add('hidden');
+      document.getElementById('admin-registro').classList.remove('hidden');
+    }
+
+    function mostrarLoginAdmin() {
+      document.getElementById('admin-registro').classList.add('hidden');
+      document.getElementById('admin-login').classList.remove('hidden');
+    }
+
+    function getUsuarios() {
+      return JSON.parse(localStorage.getItem('usuarios')) || [];
+    }
+
+    function getAdmins() {
+      return JSON.parse(localStorage.getItem('admins')) || [];
+    }
+
+    function registrarUsuario() {
+    const nameU = document.getElementById('name')?.value.trim();
+    const phoneU   = document.getElementById('phone')?.value.trim();
+    if (!nameU || !phoneU) {
+        alert('Por favor completa todos los campos, incluyendo nombre y teléfono.');
+        return;
+    }
+    if (!/^\d+$/.test(phoneU)) {
+        alert('El teléfono solo debe contener números.');
+        return;
+    }
+      let user = document.getElementById('regUser').value.trim();
+      let pass = document.getElementById('regPass').value.trim();
+      let phone = document.getElementById('phone').value.trim();
+      let name = document.getElementById('name').value.trim();
+      if (!user || !pass ||!phone || !name) { alert("Complete todos los campos"); return; }
+
+      let usuarios = getUsuarios();
+      if (usuarios.some(u => u.user === user)) {
+        alert("Este nombre de usuario ya existe.");
+        return;
+      }
+
+      usuarios.push({ user, pass, phone,name });
+      localStorage.setItem('usuarios', JSON.stringify(usuarios));
+
+      alert('Usuario registrado con éxito');
+      mostrarLoginUsuario();
+    }
+
+  function loginUsuario() {
+  let user = document.getElementById('loginUser').value.trim();
+  let pass = document.getElementById('loginPass').value.trim();
+
+  let usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
+  let encontrado = usuarios.find(u => u.user === user);
+
+  if (!encontrado) {
+    alert('⚠️ El usuario "' + user + '" no está registrado.\nPor favor regístrate antes de iniciar sesión.');
+    return;
+  }
+
+  if (encontrado.pass !== pass) {
+    alert('❌ Credenciales incorrectas para el usuario "' + user + '".');
+    return;
+  }
+
+  // Si todo bien
+  localStorage.setItem('usuarioActivo', user);
+  alert('✅ Bienvenido, ' + (encontrado.fullName || user));
+  window.location.href = "index_usuario.html";}
+
+    function registrarAdmin() {
+    const nameA = document.getElementById('nameA')?.value.trim();
+    const phoneA = document.getElementById('phoneA')?.value.trim();
+    if (!nameA || !phoneA) {
+        alert('Por favor completa todos los campos, incluyendo nombre y teléfono.');
+        return;
+    }
+    if (!/^\d+$/.test(phoneA)) {
+        alert('El teléfono solo debe contener números.');
+        return;
+    }
+
+    let user = document.getElementById('regAdmin').value.trim();
+    let pass = document.getElementById('regAdminPass').value.trim();
+    let phone = document.getElementById('phoneA').value.trim();
+    let name = document.getElementById('nameA').value.trim();
+
+    if (!user || !pass || !phone || !name) {
+        alert("Complete todos los campos");
+        return;
+    }
+
+    let admins = JSON.parse(localStorage.getItem("admins")) || [];
+    if (admins.some(a => a.user === user)) {
+        alert("Este administrador ya existe.");
+        return;
+    }
+
+    admins.push({ user, pass, phone, name });
+    localStorage.setItem('admins', JSON.stringify(admins));
+
+    alert('Administrador registrado con éxito');
+    mostrarLoginAdmin(); // 🔹 asegúrate de que tienes esta función para volver al login de admin
+}
+
+    function loginAdmin() {
+      let user = document.getElementById('loginAdmin').value.trim();
+      let pass = document.getElementById('loginAdminPass').value.trim();
+
+      let admins = getAdmins();
+      let encontrado = admins.find(a => a.user === user && a.pass === pass);
+
+      if (encontrado) {
+        localStorage.setItem('adminActivo', user);
+        alert('Bienvenido Administrador, ' + user);
+        window.location.href = "index.html";
+      } else {
+        alert('Credenciales de administrador incorrectas');
+      }
+    }
+  </script>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    function addExtraFields(formId, nameId, phoneId) {
+        const form = document.getElementById(formId);
+        if (!form) return;
+        if (!document.getElementById(nameId)) {
+            const nameLabel = document.createElement('label');
+            nameLabel.textContent = 'Nombre Completo:';
+            const nameInput = document.createElement('input');
+            nameInput.type = 'text';
+            nameInput.id = nameId;
+            nameInput.required = true;
+
+            const phoneLabel = document.createElement('label');
+            phoneLabel.textContent = 'Número de Teléfono:';
+            const phoneInput = document.createElement('input');
+            phoneInput.type = 'text';
+            phoneInput.id = phoneId;
+            phoneInput.pattern = '[0-9]+';
+            phoneInput.required = true;
+
+            form.appendChild(nameLabel);
+            form.appendChild(nameInput);
+            form.appendChild(phoneLabel);
+            form.appendChild(phoneInput);
+        }
+    }
+
+    const userRegisterBtn = document.getElementById('showUserRegister');
+    if (userRegisterBtn) {
+        userRegisterBtn.addEventListener('click', function() {
+            addExtraFields('usuario-registro', 'nombreCompletoUsuario', 'telefonoUsuario');
+        });
+    }
+
+    const adminRegisterBtn = document.getElementById('showAdminRegister');
+    if (adminRegisterBtn) {
+        adminRegisterBtn.addEventListener('click', function() {
+            addExtraFields('admin-registro', 'nombreCompletoAdmin', 'telefonoAdmin');
+        });
+    }
+});
+</script>
+
+</body>
+</html>

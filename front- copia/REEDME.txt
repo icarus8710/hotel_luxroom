@@ -1,0 +1,2 @@
+Abrir archivo de login en primera instancia
+navegador Opera/chorme

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LuxRoom Hotel Manager</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Mostrar/Ocultar menú desplegable al hacer clic
+    document.addEventListener("DOMContentLoaded", function () {
+      const dropdownBtn = document.getElementById("dropdown-btn");
+      const dropdownMenu = document.getElementById("dropdown-menu");
+
+      dropdownBtn.addEventListener("click", function (e) {
+        e.preventDefault();
+        dropdownMenu.classList.toggle("hidden");
+      });
+    });
+
+    // Validación del formulario de suscripción
+    function validarCorreo() {
+      const emailInput = document.getElementById("email");
+      const email = emailInput.value;
+      const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!regex.test(email)) {
+        alert("Por favor, introduce un correo válido.");
+        return false;
+      }
+      alert("¡Gracias por suscribirte!");
+      return true;
+    }
+  </script>
+</head>
+<body class="font-sans text-gray-800">
+  <!-- Header -->
+  <header class="flex justify-between items-center p-6 border-b">
+    <img src="logo.png" alt="Logo del Hotel" style="width: 50px;">
+    <nav class="hidden md:flex space-x-6">
+      <a href="#" class="hover:underline">Inicio</a>
+      <a href="habitacion.html" class="hover:underline">Habitaciones</a>
+      <a href="#" class="hover:underline">Servicios</a>
+      <div class="relative">
+        <button id="dropdown-btn" class="hover:underline">Más opciones ▾</button>
+        <div id="dropdown-menu" class="absolute hidden bg-white shadow p-2 mt-2 space-y-2">
+          <a href="#" class="block hover:underline">Galería</a>
+          <a href="#" class="block hover:underline">Reseñas</a>
+        </div>
+      </div>
+    </nav>
+    <div class="space-x-2">
+       <button onclick="window.location.href='reserva2.html'" class="px-6 py-2 bg-purple-600 text-white rounded hover:bg-purple-700">Reservar</button>
+      
+      <button class="px-4 py-2 bg-purple-600 text-white rounded hover:bg-purple-700">Contactar</button>
+      <button onclick="window.location.href='login.html'" class="px-6 py-2 bg-purple-600 text-white rounded hover:bg-purple-700">Cerrar</button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="text-center py-16">
+    <h1 class="text-4xl font-bold mb-4">Tu refugio ideal</h1>
+    <p class="mb-6">Descubre la comodidad y calidez en nuestro hotel. Te ofrecemos un espacio acogedor para los días de ocio o las visitas inolvidables.</p>
+    <div class="space-x-4">
+        
+      <button onclick="window.location.href='reserva2.html'" class="px-6 py-2 bg-purple-600 text-white rounded hover:bg-purple-700">Reservar</button>
+      <button class="px-6 py-2 border rounded hover:bg-gray-100">Explorar</button>
+    </div>
+  </section>
+
+  <!-- Presentación del Hotel -->
+  <section class="bg-purple-200 text-center py-16">
+    <h2 class="text-3xl font-semibold mb-4">LuxRoom Hotel Manager: Lujo y Confort en Cada Detalle</h2>
+    <p class="mb-6 max-w-2xl mx-auto">Descubre un refugio de elegancia y hospitalidad en el corazón de la ciudad. Nuestro hotel ofrece una experiencia única pensada para tu bienestar y relajación.</p>
+    <div class="space-x-4 mb-6">
+      <button onclick="window.location.href='reserva2.html'" class="px-6 py-2 bg-purple-600 text-white rounded hover:bg-purple-700">Reservar</button>
+      <button class="px-6 py-2 border rounded hover:bg-gray-100">Contactar</button>
+    </div>
+    <img src="https://via.placeholder.com/800x400" alt="Hotel" class="mx-auto rounded shadow-lg" />
+  </section>
+
+  <!-- Galería -->
+  <section class="py-16 text-center">
+    <h3 class="text-2xl font-semibold mb-2">Galería de Imágenes</h3>
+    <p class="mb-6">Descubre nuestras instalaciones y habitaciones acogedoras.</p>
+    <div class="grid grid-cols-2 md:grid-cols-5 gap-4 px-4">
+      <img src="https://via.placeholder.com/150" class="rounded" />
+      <img src="https://via.placeholder.com/150" class="rounded" />
+      <img src="https://via.placeholder.com/150" class="rounded" />
+      <img src="https://via.placeholder.com/150" class="rounded" />
+      <img src="https://via.placeholder.com/150" class="rounded" />
+    </div>
+  </section>
+
+  <!-- Sección adicional -->
+  <section class="bg-purple-200 py-16 px-4 md:flex md:items-center md:justify-between">
+    <div class="md:w-1/2 mb-6 md:mb-0">
+      <h3 class="text-2xl font-semibold mb-4">Bienvenido a Nuestro Hotel</h3>
+      <p class="mb-6">Disfruta de una estancia inolvidable en un ambiente elegante y acogedor.</p>
+      <div class="space-x-4">
+        <button onclick="window.location.href='reserva.html'" class="px-6 py-2 bg-purple-600 text-white rounded hover:bg-purple-700">Reservar</button>
+        <button class="px-6 py-2 border rounded hover:bg-gray-100">Más info</button>
+      </div>
+    </div>
+    <img src="https://via.placeholder.com/400x300" class="rounded shadow-lg md:w-1/2" />
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-100 text-sm py-10 px-6">
+    <div class="flex flex-col md:flex-row md:justify-between">
+      <div>
+        <img src="logo.png" alt="Logo del Hotel" style="width: 50px;">
+        <ul class="space-y-1">
+          <li><a href="#" class="hover:underline">Inicio Rápido</a></li>
+          <li><a href="#" class="hover:underline">Contacto</a></li>
+          <li><a href="#" class="hover:underline">Sobre Nosotros</a></li>
+          <li><a href="#" class="hover:underline">Galería</a></li>
+          <li><a href="reserva2.html" class="hover:underline">Reservas</a></li>
+        </ul>
+      </div>
+      <div class="mt-6 md:mt-0">
+        <label class="block font-semibold mb-2">Suscríbete</label>
+        <form onsubmit="return validarCorreo()">
+          <input id="email" type="email" placeholder="Correo electrónico" class="p-2 border rounded mr-2">
+          <button type="submit" class="px-4 py-2 bg-purple-600 text-white rounded hover:bg-purple-700">Suscribirse</button>
+        </form>
+      </div>
+    </div>
+    <div class="text-center text-gray-500 mt-6">
+      <a href="#" class="hover:underline">Política de Privacidad</a> · 
+      <a href="#" class="hover:underline">Términos de Servicio</a> · 
+      <a href="#" class="hover:underline">Configuración de Cookies</a>
+      <p class="mt-2">© 2025 LuxRoom Hotel Manager. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+</body>
+</html>

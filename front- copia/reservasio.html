@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Gestión de Reservas</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #f2e7ff, #ffffff);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+    }
+
+    h1 {
+      color: #6a40d1;
+      font-size: 28px;
+      margin-bottom: 30px;
+    }
+
+    form {
+      background-color: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 500px;
+      margin-bottom: 40px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+      color: #5a36b0;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+
+    button {
+      background-color: #7d5af7;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #6844d1;
+    }
+
+    table {
+      width: 100%;
+      max-width: 800px;
+      border-collapse: collapse;
+      background-color: white;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 12px 15px;
+      text-align: left;
+      border-bottom: 1px solid #eee;
+    }
+
+    th {
+      background-color: #e0d4f7;
+      color: #5a36b0;
+    }
+
+    .volver {
+      margin-top: 30px;
+    }
+
+    .volver a {
+      text-decoration: none;
+      background-color: #7d5af7;
+      color: white;
+      padding: 10px 25px;
+      border-radius: 20px;
+      font-size: 14px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      transition: background-color 0.3s ease;
+    }
+
+    .volver a:hover {
+      background-color: #6844d1;
+    }
+  </style>
+</head>
+<body>
+  <h1>Gestión de Reservas</h1>
+
+  <form id="formReserva">
+    <label for="cliente">Nombre del Cliente</label>
+    <input type="text" id="cliente" required>
+
+    <label for="hotel">Hotel</label>
+    <input type="text" id="hotel" required>
+
+    <label for="habitacion">Número de Habitación</label>
+    <input type="text" id="habitacion" required>
+
+    <label for="fechaEntrada">Fecha de Entrada</label>
+    <input type="date" id="fechaEntrada" required>
+
+    <label for="fechaSalida">Fecha de Salida</label>
+    <input type="date" id="fechaSalida" required>
+
+    <button type="submit">Registrar Reserva</button>
+  </form>
+
+  <table id="tablaReservas">
+    <thead>
+      <tr>
+        <th>Cliente</th>
+        <th>Hotel</th>
+        <th>Habitación</th>
+        <th>Entrada</th>
+        <th>Salida</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <div class="volver">
+    <a href="index.html">Volver al inicio</a>
+  </div>
+
+  
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('formReserva');
+    const tabla = document.getElementById('tablaReservas').querySelector('tbody');
+
+    // Obtener admin activo
+    const adminActivo = localStorage.getItem('adminActivo');
+    if (!adminActivo) {
+        alert('No hay un administrador activo. Por favor, inicie sesión.');
+        window.location.href = 'login.html';
+        return;
+    }
+
+    const storageKey = 'reservas_admin_' + adminActivo;
+
+    function cargarReservas() {
+        const reservas = JSON.parse(localStorage.getItem(storageKey)) || [];
+        tabla.innerHTML = '';
+        reservas.forEach(r => {
+            const fila = document.createElement('tr');
+            fila.innerHTML = `
+                <td>${r.cliente}</td>
+                <td>${r.hotel}</td>
+                <td>${r.habitacion}</td>
+                <td>${r.entrada}</td>
+                <td>${r.salida}</td>
+            `;
+            tabla.appendChild(fila);
+        });
+    }
+
+    form.addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        const cliente = document.getElementById('cliente').value;
+        const hotel = document.getElementById('hotel').value;
+        const habitacion = document.getElementById('habitacion').value;
+        const entrada = document.getElementById('fechaEntrada').value;
+        const salida = document.getElementById('fechaSalida').value;
+
+        const reservas = JSON.parse(localStorage.getItem(storageKey)) || [];
+        reservas.push({ cliente, hotel, habitacion, entrada, salida });
+        localStorage.setItem(storageKey, JSON.stringify(reservas));
+
+        form.reset();
+        cargarReservas();
+    });
+
+    cargarReservas();
+});
+</script>
+
+</body>
+</html>

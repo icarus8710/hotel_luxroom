@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Inicio - Gestión Hotelera</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #f2e7ff, #ffffff);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 50px 20px;
+    }
+
+    h1 {
+      color: #6a40d1;
+      font-size: 32px;
+      margin-bottom: 40px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+      width: 100%;
+      max-width: 900px;
+    }
+
+    .card {
+      background-color: white;
+      padding: 30px 20px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      transition: transform 0.2s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .card h2 {
+      color: #5a36b0;
+      font-size: 18px;
+      margin-top: 10px;
+    }
+
+    .card img {
+      width: 60px;
+      height: 60px;
+      object-fit: contain;
+      margin-bottom: 10px;
+    }
+
+    .logout {
+      margin-top: 40px;
+      text-align: center;
+    }
+
+    .logout a {
+      text-decoration: none;
+      background-color: #7d5af7;
+      color: white;
+      padding: 10px 25px;
+      border-radius: 20px;
+      font-size: 14px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      transition: background-color 0.3s ease;
+    }
+
+    .logout a:hover {
+      background-color: #6844d1;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Panel de Gestión Hotelera</h1>
+
+  <div class="grid">
+    <div class="card" onclick="location.href='hoteles.html'">
+      <img src="icons/hotel.png" alt="Hoteles">
+      <h2>Hoteles</h2>
+    </div>
+    <div class="card" onclick="location.href='habitaciones.html'">
+      <img src="icons/room.png" alt="Habitaciones">
+      <h2>Habitaciones</h2>
+    </div>
+    <div class="card" onclick="location.href='empleados.html'">
+      <img src="icons/staff.png" alt="Empleados">
+      <h2>Empleados</h2>
+    </div>
+    <div class="card" onclick="location.href='reservas.html'">
+      <img src="icons/reservation.png" alt="Reservas">
+      <h2>Reservas</h2>
+    </div>
+    <div class="card" onclick="location.href='clientes.html'">
+      <img src="icons/user.png" alt="Clientes">
+      <h2>Clientes</h2>
+    </div>
+    <div class="card" onclick="location.href='tareas.html'">
+      <img src="icons/tasks.png" alt="Tareas">
+      <h2>Tareas</h2>
+    </div>
+    <div class="card" onclick="location.href='horarios.html'">
+      <img src="icons/schedule.png" alt="Horarios">
+      <h2>Horarios</h2>
+    </div>
+  </div>
+
+  <div class="logout">
+    <a href="login.html">Cerrar sesión</a>
+  </div>
+
+</body>
+</html>

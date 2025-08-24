@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Habitaciones | Hotel Paraíso</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background-color: #f4f4f4; }
+    header, footer { background-color: #fff; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #ddd; }
+    nav a { margin: 0 10px; text-decoration: none; color: #333; }
+    .hero, .search-section, .habitaciones-section, .explorar-section { padding: 2rem; }
+    .hero { background-color: #ece6f7; text-align: center; }
+    .habitaciones-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
+    .habitacion-card { background: #fff; padding: 1rem; border-radius: 8px; box-shadow: 0 0 5px rgba(0,0,0,0.1); }
+    .habitacion-card img { width: 100%; height: 150px; object-fit: cover; border-radius: 4px; background: #ccc; }
+    .filtro { display: flex; gap: 1rem; margin-top: 1rem; }
+    .boton { padding: 0.5rem 1rem; background-color: #5e48a1; color: white; border: none; border-radius: 4px; cursor: pointer; }
+    footer { border-top: 1px solid #ddd; text-align: center; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+
+  <header class="h-20 flex items-center px-5 shadow">
+    <div><img src="logo.png" alt="Logo del Hotel" style="width: 50px;"></div>
+    <nav>
+      <a href="index_usuario.html">Inicio</a>      
+      <a href="#">Servicios</a>
+      <a href="#">Contacto</a>
+    
+<div style="position: relative; display: inline-block; margin-left: 15px; cursor: pointer;" id="iconoCarrito">
+  <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="currentColor" viewBox="0 0 16 16">
+    <path d="M0 1.5A.5.5 0 0 1 .5 1h1a.5.5 0 0 1 .485.379L2.89 6H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 15H4a.5.5 0 0 1-.491-.408L1.01 2H.5a.5.5 0 0 1-.5-.5zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/>
+  </svg>
+  <span id="contadorCarrito" style="position:absolute; top:-5px; right:-5px; background:red; color:white; border-radius:50%; padding:2px 6px; font-size:12px;">0</span>
+</div>
+</nav>
+  </header>
+
+  <section class="hero">
+    <h1>Habitaciones diseñadas para tu confort total</h1>
+    <p>Conoce nuestras habitaciones modernas y completamente equipadas.</p>
+    <div>
+      <button onclick="window.location.href='reserva2.html'" class="boton">Reservar</button>
+      <button class="boton" style="background: #fff; color: #5e48a1; border: 1px solid #5e48a1;">Detalles</button>
+    </div>
+  </section>
+
+  <section class="search-section">
+    <h2>Buscar y Filtrar Habitaciones</h2>
+    <div class="filtro">
+      <select id="tipo">
+        <option value="todas">Todas</option>
+        <option value="sencilla">Sencilla</option>
+        <option value="doble">Doble</option>
+        <option value="suite">Suite</option>
+      </select>
+      <button class="boton" onclick="filtrarHabitaciones()">Buscar</button>
+    </div>
+  </section>
+
+  <section class="habitaciones-section">
+    <h2>Disponibles</h2>
+    <div class="habitaciones-grid" id="habitaciones">
+      <!-- Las habitaciones se insertarán con JavaScript -->
+    </div>
+  </section>
+
+  <section class="explorar-section">
+    <h2>Explora Nuestras Habitaciones Disponibles</h2>
+    <p>Disfruta de nuestras instalaciones con altos estándares de calidad.</p>
+    <button class="boton">Ver Más</button>
+  </section>
+
+  <footer>
+    <p>© 2025 LuxRoom Hotel Manager. Todos los derechos reservados.</p>
+  </footer>
+
+  <script>
+    const habitacionesData = [
+      { tipo: 'sencilla', nombre: 'Habitación Sencilla', precio: '$100.000', imagen: '' },
+      { tipo: 'doble', nombre: 'Habitación Doble', precio: '$150.000', imagen: '' },
+      { tipo: 'suite', nombre: 'Suite Deluxe', precio: '$250.000', imagen: '' },
+      { tipo: 'sencilla', nombre: 'Habitación Básica', precio: '$90.000', imagen: '' },
+      { tipo: 'doble', nombre: 'Habitación Ejecutiva', precio: '$180.000', imagen: '' },
+    ];
+
+    function renderHabitaciones(habs) {
+      const contenedor = document.getElementById('habitaciones');
+      contenedor.innerHTML = '';
+      habs.forEach(hab => {
+        contenedor.innerHTML += `
+          <div class="habitacion-card">
+            <img src="${hab.imagen || 'https://via.placeholder.com/200x150'}" alt="${hab.nombre}" />
+            <h3>${hab.nombre}</h3>
+            <p>${hab.precio}</p>
+          </div>
+        `;
+      });
+    }
+
+    function filtrarHabitaciones() {
+      const tipoSeleccionado = document.getElementById('tipo').value;
+      if (tipoSeleccionado === 'todas') {
+        renderHabitaciones(habitacionesData);
+      } else {
+        const filtradas = habitacionesData.filter(hab => hab.tipo === tipoSeleccionado);
+        renderHabitaciones(filtradas);
+      }
+    }
+
+    // Mostrar todas al cargar
+    renderHabitaciones(habitacionesData);
+  </script>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  const usuarioActivo = localStorage.getItem('usuarioActivo');
+  const contador = document.getElementById('contadorCarrito');
+  if (usuarioActivo) {
+    const carritoKey = 'carrito_usuario_' + usuarioActivo;
+    const carrito = JSON.parse(localStorage.getItem(carritoKey) || '[]');
+    contador.textContent = carrito.length;
+  } else {
+    contador.textContent = 0;
+  }
+  const icono = document.getElementById('iconoCarrito');
+  if(icono){
+    icono.addEventListener('click', function(){
+      window.location.href = 'pago.html';
+    });
+  }
+});
+</script>
+
+</body>
+</html>

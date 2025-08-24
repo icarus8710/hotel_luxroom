@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pago</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter&display=swap" rel="stylesheet"/>
+  <style>
+    body { font-family: 'Inter', sans-serif; margin:0; background:#f5f5f5; }
+    header, footer { background:#eee; padding:20px; }
+    .container { max-width:1100px; margin:auto; padding:30px 20px; background:#fff; }
+    h2 { margin:0; }
+    .carrito { margin-top:10px; }
+    .item { display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid #eee; }
+    .total { text-align:right; font-weight:bold; font-size:18px; margin-top:10px; }
+    .pago { margin-top:25px; }
+    .pago h3 { margin-bottom:10px; }
+    .pago .métodos { display:flex; gap:20px; margin:10px 0 20px; }
+    .pago .métodos label { background:#f2f2f2; padding:10px 12px; border-radius:6px; cursor:pointer; }
+    .form-pago { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .form-pago input { padding:10px; border:1px solid #ddd; border-radius:6px; }
+    .btn-confirmar { margin-top:16px; padding:12px; width:100%; border:none; border-radius:6px; background:#5c4dff; color:white; font-weight:bold; cursor:pointer; }
+    .vacio { text-align:center; color:#777; padding:30px 0; }
+    .small { font-size:12px; color:#777; margin-top:6px; }
+    @media (max-width: 700px) {
+      .form-pago { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h2>Logo</h2>
+    <nav>
+      <a href="index_usuario.html">Inicio</a> |
+      <a href="habitacion.html">Habitaciones</a> |
+      <a href="reserva2.html">Detalle</a>
+    </nav>
+    <div></div>
+  </div>
+</header>
+
+<div class="container">
+  <h2>Checkout</h2>
+  <div id="listaCarrito" class="carrito"></div>
+  <div id="total" class="total"></div>
+
+  <div class="pago">
+    <h3>Pasarela de pago</h3>
+    <div class="métodos">
+      <label><input type="radio" name="metodo" value="tarjeta" checked> Tarjeta de crédito</label>
+      <label><input type="radio" name="metodo" value="paypal"> PayPal</label>
+      <label><input type="radio" name="metodo" value="transferencia"> Transferencia</label>
+    </div>
+
+    <form id="formPago" class="form-pago">
+      <input type="text" id="phone" placeholder="Telefono" required>
+      <input type="text" id="name" placeholder="Nombre en la tarjeta / PayPal / Titular" required>
+      <input type="email" id="email" placeholder="Correo de contacto o usuario" required>
+      <input type="text" id="numero" placeholder="Número de tarjeta o referencia" required>
+      <input type="text" id="vencimiento" placeholder="Vencimiento (MM/AA) o Banco" required>
+      <input type="text" id="cvv" placeholder="CVV / ID de transacción" required>
+      
+    </form>
+    <button id="btnConfirmar" class="btn-confirmar">Confirmar compra</button>
+    <div class="small">* Compra simulada. Más adelante podrás conectar estas entradas a tu backend.</div>
+  </div>
+</div>
+
+<footer>
+  <p style="font-size:12px; text-align:center; margin-top:40px;">
+    © 2025 LuxRoom Hotel Manager. Todos los derechos reservados.
+  </p>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  const usuarioActivo = localStorage.getItem('usuarioActivo');
+  if (!usuarioActivo) {
+    alert('Debes iniciar sesión como usuario.');
+    window.location.href = 'login.html';
+    return;
+  }
+  const carritoKey = 'carrito_usuario_' + usuarioActivo;
+  let carrito = JSON.parse(localStorage.getItem(carritoKey) || '[]');
+
+  const lista = document.getElementById('listaCarrito');
+  const totalDom = document.getElementById('total');
+
+  function render() {
+    lista.innerHTML = '';
+    if (!carrito.length) {
+      lista.innerHTML = '<div class="vacio">Tu carrito está vacío.</div>';
+      totalDom.textContent = '';
+      return;
+    }
+    let total = 0;
+    carrito.forEach((item, i) => {
+      total += (item.subtotal || (item.precio * (item.cantidad||1)));
+      const div = document.createElement('div');
+      div.className = 'item';
+      div.innerHTML = '<div>' + item.nombre + ' x' + (item.cantidad||1) + '</div>' +
+                      '<div>$' + (item.subtotal || (item.precio * (item.cantidad||1))) + '</div>' +
+                      '<button data-index="' + i + '" style="margin-left:10px; background:red; color:white; border:none; border-radius:4px; padding:4px 8px; cursor:pointer;">Eliminar</button>';
+      lista.appendChild(div);
+    });
+
+    // Botones eliminar
+    lista.querySelectorAll('button[data-index]').forEach(btn => {
+      btn.addEventListener('click', function(){
+        const idx = parseInt(this.dataset.index);
+        carrito.splice(idx, 1);
+        localStorage.setItem(carritoKey, JSON.stringify(carrito));
+        render();
+      });
+    });
+    totalDom.textContent = 'Total: $' + total.toFixed(2);
+  }
+
+  render();
+
+  document.getElementById('btnConfirmar').addEventListener('click', function(){
+    const metodo = (document.querySelector('input[name="metodo"]:checked')||{}).value;
+    // Validación básica
+    const nombre = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const numero = document.getElementById('phone').value.trim();
+    const vencimiento = document.getElementById('vencimiento').value.trim();
+    const cvv = document.getElementById('cvv').value.trim();
+
+    if(!carrito.length){
+      alert('Tu carrito está vacío.');
+      return;
+    }
+    if(!nombre || !email || !numero || !vencimiento || !cvv){
+      alert('Completa todos los campos del pago.');
+      return;
+    }
+
+    // Simulación de compra
+    alert('Pago realizado con éxito vía ' + metodo + '. ¡Gracias por tu compra!');
+    // Limpiar carrito
+    carrito = [];
+    localStorage.setItem(carritoKey, JSON.stringify(carrito));
+    // Redirigir
+    window.location.href = 'index_usuario.html';
+  });
+});
+</script>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const usuarioActivo = localStorage.getItem("usuarioActivo");
+    if (usuarioActivo) {
+        const usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
+        const datosUsuario = usuarios.find(u => u.user === usuarioActivo);
+        if (datosUsuario) {
+            const nombreInput = document.getElementById("name");
+            const emailInput = document.getElementById("email");
+            const telefonoInput = document.getElementById("phone");
+
+            if (nombreInput) {
+                nombreInput.value = datosUsuario.name;
+               
+            }
+            if (emailInput) {
+                emailInput.value = usuarioActivo;
+                emailInput.readOnly = true;
+            }
+            if (telefonoInput) {
+                telefonoInput.value = datosUsuario.phone;
+                
+            }
+            if (!telefonoInput) {
+                telefonoInput = document.createElement("input");
+                telefonoInput.type = "text";
+                telefonoInput.id = "telefono";
+                
+                telefonoInput.placeholder = "Teléfono";
+                emailInput.parentNode.insertBefore(telefonoInput, emailInput.nextSibling);
+            }
+            telefonoInput.value = datosUsuario.telefono || "";
+        }
+    }
+});
+</script>
+
+</body>
+</html>

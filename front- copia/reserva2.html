@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Habitación Deluxe - Reserva</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter&display=swap" rel="stylesheet"/>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      background-color: #f5f5f5;
+    }
+    header, footer {
+      background-color: #eee;
+      padding: 20px;
+    }
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 30px 20px;
+      background-color: white;
+    }
+    .producto {
+      display: flex;
+      gap: 30px;
+      margin-top: 20px;
+    }
+    .imagen {
+      flex: 1;
+      background-color: #ddd;
+      height: 400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+    .info {
+      flex: 2;
+    }
+    .precio {
+      font-size: 20px;
+      font-weight: bold;
+    }
+    .opciones select, .opciones input, .opciones button {
+      margin-top: 10px;
+      margin-right: 10px;
+      padding: 8px;
+    }
+    .botones button {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      border: none;
+      border-radius: 5px;
+    }
+    .btn-agregar {
+      background-color: #5c4dff;
+      color: white;
+    }
+    .btn-comprar {
+      background-color: #f2f2f2;
+    }
+    .accordion {
+      margin-top: 30px;
+    }
+    .accordion h4 {
+      margin: 15px 0 5px;
+      cursor: pointer;
+    }
+    .accordion p {
+      margin: 0 0 10px;
+      font-size: 14px;
+    }
+    footer {
+      font-size: 12px;
+      text-align: center;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div style="display: flex; justify-content: space-between; align-items: center;">
+    <h2>Logo</h2>
+    <nav>
+      <a href="index_usuario.html">Inicio</a> |
+      <a href="habitacion.html">Habitaciones</a> |
+      <a href="#">Servicios</a> |
+      <a href="#">Contacto</a>
+    </nav>
+    <div>
+<div id="carritoIcono" style="position:relative; display:inline-block; cursor:pointer;">
+  <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M7 4h-2l-1 2h2l3.6 7.59-1.35 2.45C7.89 17.37 8.4 18 9.09 18H19v-2H9.42l1.1-2h6.45c.75 0 1.41-.41 1.75-1.03L21.88 7H6.21l-.94-2zM7 20c1.1 0 1.99.9 1.99 2S8.1 24 7 24s-2-.9-2-2 .9-2 2-2zm12 0c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2z"/>
+  </svg>
+  <span id="contadorCarrito" style="position:absolute; top:-6px; right:-10px; background:#e53935; color:#fff; border-radius:50%; padding:2px 6px; font-size:12px; line-height:1;">0</span>
+</div>
+
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <p><a href="habitacion.html">Habitaciones</a> &gt; Habitación Deluxe</p>
+  <div class="producto">
+    <div class="imagen">[Imagen]</div>
+    <div class="info">
+      <h2>Habitación Deluxe</h2>
+      <p class="precio">$120</p>
+      <p>Disfruta de nuestra habitación Deluxe, diseñada para ofrecer el máximo confort.</p>
+      
+      <div class="opciones">
+        <label for="tipo">Tipo:</label>
+        <select id="tipo">
+          <option>Seleccionar</option>
+          <option>Individual</option>
+          <option>Doble</option>
+        </select>
+<div style="margin-top:15px;">
+  <label>Fecha de entrada: <input type="date" id="fechaEntrada"></label>
+  <label style="margin-left:10px;">Fecha de salida: <input type="date" id="fechaSalida"></label>
+</div>
+<p id="detalleNoches" style="margin-top:8px; font-size:14px; color:#555;"></p>
+<br>
+
+        <label for="tamaño">Tamaño:</label><br>
+        <button>Cama King</button>
+        <button disabled>Cama Doble</button><br>
+
+        <label for="cantidad">Cantidad:</label>
+        <input type="number" id="cantidad" value="1" min="1"/>
+      </div>
+
+      <div class="botones">
+        <button class="btn-agregar">Agregar al carrito</button>
+        <button onclick="window.location.href='reserva.html'" class="btn-comprar">Comprar ahora</button>
+      </div>
+
+      <p style="font-size: 12px; color: gray;">Envío gratis en pedidos mayores a $50</p>
+      
+      <div class="accordion">
+        <h4>Detalles</h4>
+        <p>Incluye aire acondicionado, Wi-Fi gratuito, televisor de pantalla plana y minibar.</p>
+        
+        <h4>Envío</h4>
+        <p>Recibirás un correo electrónico de confirmación con todos los detalles.</p>
+        
+        <h4>Devoluciones</h4>
+        <p>No se aceptan devoluciones, pero nuestro equipo puede ayudarte con cambios si es necesario.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>
+    © 2025 LuxRoom Hotel Manager. Todos los derechos reservados. | 
+    <a href="#">Política de Privacidad</a> | 
+    <a href="#">Términos de Servicio</a> | 
+    <a href="#">Configuración de Cookies</a>
+  </p>
+</footer>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  // Requiere sesión de usuario
+  const usuarioActivo = localStorage.getItem('usuarioActivo');
+  if (!usuarioActivo) {
+    alert('Debes iniciar sesión como usuario para comprar.');
+    window.location.href = 'login.html';
+    return;
+  }
+
+  const carritoKey = 'carrito_usuario_' + usuarioActivo;
+  const nombreProducto = document.querySelector('.info h2') ? document.querySelector('.info h2').textContent.trim() : 'Habitación';
+  const precioBase = (() => {
+    const t = document.querySelector('.precio')?.textContent || '$0';
+    const n = parseFloat(t.replace(/[^0-9.]/g, '')) || 0;
+    return n;
+  })();
+
+  // Estado
+  let carrito = JSON.parse(localStorage.getItem(carritoKey) || '[]');
+
+  // UI
+  const contador = document.getElementById('contadorCarrito');
+  const btnsAgregar = document.querySelectorAll('.btn-agregar');
+  const btnsComprar = document.querySelectorAll('.btn-comprar');
+  const inputCantidad = document.getElementById('cantidad');
+  const selectTipo = document.getElementById('tipo');
+  const carritoIcono = document.getElementById('carritoIcono');
+
+  function guardarCarrito() {
+    localStorage.setItem(carritoKey, JSON.stringify(carrito));
+  }
+  function actualizarContador() {
+    contador.textContent = carrito.length;
+  }
+  function getItemActual() {
+    const tipo = selectTipo ? (selectTipo.value === 'Seleccionar' ? '' : selectTipo.value) : '';
+    const cantidad = inputCantidad ? Math.max(1, parseInt(inputCantidad.value || '1')) : 1;
+    return {
+      nombre: nombreProducto + (tipo ? (' - ' + tipo) : ''),
+      precio: precioBase,
+      cantidad: cantidad,
+      subtotal: precioBase * cantidad,
+      fecha: new Date().toISOString()
+    };
+  }
+  function agregar(item) {
+    carrito.push(item);
+    guardarCarrito();
+    actualizarContador();
+    alert('Agregado al carrito');
+  }
+  function comprar(item) {
+    carrito.push(item);
+    guardarCarrito();
+    actualizarContador();
+    window.location.href = 'pago.html';
+  }
+
+  // Eventos
+  btnsAgregar.forEach(b => b.addEventListener('click', () => agregar(getItemActual())));
+  btnsComprar.forEach(b => {
+    // Quitar cualquier onclick inline que haya en el HTML
+    b.removeAttribute('onclick');
+    b.addEventListener('click', () => comprar(getItemActual()));
+  });
+  carritoIcono.addEventListener('click', () => window.location.href = 'pago.html');
+
+  // Init
+  actualizarContador();
+});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const precioElem = document.querySelector('.precio');
+  if (!precioElem) return;
+  const precioBase = parseFloat(precioElem.textContent.replace(/[^0-9.]/g, '')) || 0;
+  const fechaEntrada = document.getElementById('fechaEntrada');
+  const fechaSalida = document.getElementById('fechaSalida');
+  const detalle = document.getElementById('detalleNoches');
+
+  let noches = 1;
+  let precioTotal = precioBase;
+
+  function actualizarTotal() {
+    const entradaVal = fechaEntrada.value;
+    const salidaVal = fechaSalida.value;
+    if (!entradaVal || !salidaVal) {
+      noches = 1;
+      precioTotal = precioBase;
+      precioElem.textContent = '$' + precioTotal.toFixed(2);
+      detalle.textContent = '';
+      return;
+    }
+    const entrada = new Date(entradaVal);
+    const salida = new Date(salidaVal);
+    const diffMs = salida - entrada;
+    const diffDias = diffMs / (1000 * 60 * 60 * 24);
+    if (diffDias < 1) {
+      alert('La fecha de salida debe ser al menos un día después de la entrada.');
+      fechaSalida.value = '';
+      detalle.textContent = '';
+      noches = 1;
+      precioTotal = precioBase;
+      precioElem.textContent = '$' + precioTotal.toFixed(2);
+      return;
+    }
+    noches = diffDias;
+    precioTotal = precioBase * noches;
+    precioElem.textContent = '$' + precioTotal.toFixed(2);
+    detalle.textContent = noches + ' noche' + (noches>1?'s':'') + ' seleccionada' + (noches>1?'s':'') + ' — Total: $' + precioTotal.toFixed(2);
+  }
+
+  fechaEntrada.addEventListener('change', actualizarTotal);
+  fechaSalida.addEventListener('change', actualizarTotal);
+
+  // Interceptar funciones de carrito para usar precioTotal
+  const usuarioActivo = localStorage.getItem('usuarioActivo');
+  if (!usuarioActivo) return;
+  const carritoKey = 'carrito_usuario_' + usuarioActivo;
+  let carrito = JSON.parse(localStorage.getItem(carritoKey) || '[]');
+  const contador = document.getElementById('contadorCarrito');
+
+  function guardarCarrito() {
+    localStorage.setItem(carritoKey, JSON.stringify(carrito));
+  }
+  function actualizarContador() {
+    contador.textContent = carrito.length;
+  }
+  function getItemActual() {
+    const tipoSel = document.getElementById('tipo');
+    const tipo = tipoSel ? (tipoSel.value === 'Seleccionar' ? '' : tipoSel.value) : '';
+    const cantidadSel = document.getElementById('cantidad');
+    const cantidad = cantidadSel ? Math.max(1, parseInt(cantidadSel.value || '1')) : 1;
+    return {
+      nombre: (document.querySelector('.info h2')?.textContent.trim() || 'Habitación') + (tipo ? (' - ' + tipo) : ''),
+      precio: precioTotal,
+      cantidad: cantidad,
+      subtotal: precioTotal * cantidad,
+      noches: noches,
+      fechaEntrada: fechaEntrada.value,
+      fechaSalida: fechaSalida.value,
+      fecha: new Date().toISOString()
+    };
+  }
+
+  document.querySelectorAll('.btn-agregar').forEach(b => {
+    b.addEventListener('click', function(){
+      carrito.push(getItemActual());
+      guardarCarrito();
+      actualizarContador();
+      alert('Habitación agregada al carrito');
+    });
+  });
+  document.querySelectorAll('.btn-comprar').forEach(b => {
+    b.addEventListener('click', function(){
+      carrito.push(getItemActual());
+      guardarCarrito();
+      actualizarContador();
+      window.location.href = 'pago.html';
+    });
+  });
+});
+</script>
+
+</body>
+</html>

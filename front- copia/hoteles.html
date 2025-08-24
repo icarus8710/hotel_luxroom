@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Gestión de Hoteles</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', sans-serif; background: linear-gradient(to right, #f2e7ff, #ffffff); display: flex; flex-direction: column; align-items: center; padding: 40px 20px; }
+    h1 { color: #6a40d1; font-size: 28px; margin-bottom: 30px; }
+    form { background-color: white; padding: 25px; border-radius: 15px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1); width: 100%; max-width: 500px; margin-bottom: 40px; }
+    label { display: block; margin-bottom: 8px; font-weight: bold; color: #5a36b0; }
+    input[type="text"], input[type="number"] { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 8px; margin-bottom: 20px; }
+    button { background-color: #7d5af7; color: white; padding: 10px 20px; border: none; border-radius: 8px; font-size: 14px; cursor: pointer; transition: background-color 0.3s ease; }
+    button:hover { background-color: #6844d1; }
+    table { width: 100%; max-width: 800px; border-collapse: collapse; background-color: white; border-radius: 15px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1); overflow: hidden; }
+    th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #eee; }
+    th { background-color: #e0d4f7; color: #5a36b0; }
+    .volver { margin-top: 30px; }
+    .volver a { text-decoration: none; background-color: #7d5af7; color: white; padding: 10px 25px; border-radius: 20px; font-size: 14px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); transition: background-color 0.3s ease; }
+    .volver a:hover { background-color: #6844d1; }
+  </style>
+</head>
+<body>
+  <h1>Gestión de Hoteles</h1>
+
+  <form id="formHotel">
+    <label for="nombre">Nombre del Hotel</label>
+    <input type="text" id="nombre" required>
+
+    <label for="direccion">Dirección</label>
+    <input type="text" id="direccion" required>
+
+    <label for="ciudad">Ciudad</label>
+    <input type="text" id="ciudad" required>
+
+    <label for="estrellas">Estrellas</label>
+    <input type="number" id="estrellas" min="1" max="5" required>
+
+    <button type="submit">Registrar Hotel</button>
+  </form>
+
+  <table id="tablaHoteles">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Dirección</th>
+        <th>Ciudad</th>
+        <th>Estrellas</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <div class="volver">
+    <a href="index.html">Volver al inicio</a>
+  </div>
+
+  
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('formHotel');
+    const tabla = document.getElementById('tablaHoteles').querySelector('tbody');
+
+    const adminActivo = localStorage.getItem('adminActivo');
+    const usuarioActivo = localStorage.getItem('usuarioActivo');
+
+    let storageKey;
+    if (adminActivo) {
+        storageKey = 'hoteles_admin_' + adminActivo;
+    } else if (usuarioActivo) {
+        storageKey = 'hoteles_usuario_' + usuarioActivo;
+    } else {
+        alert('Por favor, inicie sesión.');
+        window.location.href = 'login.html';
+        return;
+    }
+
+    function cargarHoteles() {
+        const hoteles = JSON.parse(localStorage.getItem(storageKey)) || [];
+        tabla.innerHTML = '';
+        hoteles.forEach((h, index) => {
+            const fila = document.createElement('tr');
+            fila.innerHTML = `
+                <td>${h.nombre}</td>
+                <td>${h.direccion}</td>
+                <td>${h.ciudad}</td>
+                <td>${h.estrellas}</td>
+                <td>
+                    <button onclick="eliminarHotel(${index})" style="background:red;color:white;border:none;padding:5px 10px;border-radius:4px;cursor:pointer;">Eliminar</button>
+                </td>
+            `;
+            tabla.appendChild(fila);
+        });
+    }
+
+    window.eliminarHotel = function(index) {
+        if (confirm('¿Seguro que deseas eliminar este hotel?')) {
+            let hoteles = JSON.parse(localStorage.getItem(storageKey)) || [];
+            hoteles.splice(index, 1);
+            localStorage.setItem(storageKey, JSON.stringify(hoteles));
+            cargarHoteles();
+        }
+    }
+
+    form.addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        const nombre = document.getElementById('nombre').value;
+        const direccion = document.getElementById('direccion').value;
+        const ciudad = document.getElementById('ciudad').value;
+        const estrellas = document.getElementById('estrellas').value;
+
+        const hoteles = JSON.parse(localStorage.getItem(storageKey)) || [];
+        hoteles.push({ nombre, direccion, ciudad, estrellas });
+        localStorage.setItem(storageKey, JSON.stringify(hoteles));
+
+        form.reset();
+        cargarHoteles();
+    });
+
+    cargarHoteles();
+});
+</script>
+
+</body>
+</html>
